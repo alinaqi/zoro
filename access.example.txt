@@ -1,0 +1,52 @@
+# Zoro Configuration
+# Copy this to ~/zoro/access.txt and fill in your values.
+# This file is hot-reloaded on every poll cycle — no restart needed.
+
+# ── Sessions ─────────────────────────────────────────
+# One section per project. Zoro discovers iTerm2 sessions by matching
+# the terminal's working directory against repo_path.
+
+[session:myproject]
+repo_path = ~/projects/myproject
+provider = asana
+project_ids = 1234567890,9876543210
+description = My awesome project
+
+[session:another]
+repo_path = ~/projects/another
+provider = github
+project_ids = myorg/another-repo
+description = Another project using GitHub Issues
+
+# ── Ticket Providers ─────────────────────────────────
+# Only configure providers referenced by your sessions.
+
+[provider:asana]
+personal_access_token = <your_asana_pat>
+my_user_gid = <your_asana_user_gid>
+workspace_gid = <your_workspace_gid>
+
+# [provider:monday]
+# api_key = <your_monday_api_key>
+# user_id = <your_monday_user_id>
+
+[provider:github]
+token = <your_github_pat>
+username = <your_github_username>
+
+# ── Zoro Core ────────────────────────────────────────
+
+[zoro]
+anthropic_api_key = <your_anthropic_api_key>
+web_port = 7070
+poll_interval_seconds = 120
+
+# ── Brain Configuration (optional) ───────────────────
+
+[brain]
+model = claude-sonnet-4-6
+max_tokens = 4096
+system_prompt = You are Zoro, an autonomous engineering manager.
+review_style = balanced
+comment_style = concise
+show_reasoning = false
