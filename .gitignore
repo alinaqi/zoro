@@ -1,0 +1,44 @@
+# Environment files - NEVER commit
+.env
+.env.*
+!.env.example
+
+# Secrets
+*.pem
+*.key
+*.p12
+credentials.json
+secrets.json
+service-account*.json
+access.txt
+
+# Dependencies
+__pycache__/
+*.pyc
+.venv/
+venv/
+*.egg-info/
+
+# Build outputs
+dist/
+build/
+
+# Database
+zoro.db
+zoro.db-journal
+zoro.db-wal
+
+# IDE
+.idea/
+.vscode/settings.json
+.DS_Store
+
+# iTerm2 virtualenv (managed by iTerm2)
+iterm2env/
+
+# Test
+.pytest_cache/
+.coverage
+htmlcov/
+.mypy_cache/
+.ruff_cache/
